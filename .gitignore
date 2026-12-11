@@ -1,0 +1,8 @@
+.godot/
+.DS_Store
+*.import
+*.wasm
+*.pck
+*.js
+*.html
+Maze Runner 2D*

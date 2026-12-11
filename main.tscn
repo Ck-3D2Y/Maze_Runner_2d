@@ -1,0 +1,96 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://main.gd" id="1_main"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="BgTint" type="ColorRect" parent="BackgroundLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.03, 0.07, 1)
+
+[node name="BgArt" type="TextureRect" parent="BackgroundLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+modulate = Color(1, 1, 1, 0.55)
+expand_mode = 1
+stretch_mode = 6
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="PanelContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 12.0
+offset_right = -20.0
+offset_bottom = 64.0
+
+[node name="HBox" type="HBoxContainer" parent="HUD/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="StatsLabel" type="Label" parent="HUD/TopBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "LEVEL: 1   TIME: 0.0s   SCORE: 0   KEY: NO   CRANK: 1/11   BOMBS [B]: 1"
+
+[node name="Overlay" type="CenterContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="HUD/Overlay"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Overlay/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="HUD/Overlay/Panel/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "MAZE RUNNER 2D"
+
+[node name="DescLabel" type="Label" parent="HUD/Overlay/Panel/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 2
+text = "Grab the Golden Key and reach the Exit Door! Gems crank your dial up to 11. WASD/Arrows: Run | Shift: Sprint | B: Bomb Wall | R: Restart"
+
+[node name="PerkBox" type="VBoxContainer" parent="HUD/Overlay/Panel/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Perk1" type="Button" parent="HUD/Overlay/Panel/VBox/PerkBox"]
+layout_mode = 2
+text = "[1] Perk 1"
+
+[node name="Perk2" type="Button" parent="HUD/Overlay/Panel/VBox/PerkBox"]
+layout_mode = 2
+text = "[2] Perk 2"
+
+[node name="Perk3" type="Button" parent="HUD/Overlay/Panel/VBox/PerkBox"]
+layout_mode = 2
+text = "[3] Perk 3"
+
+[node name="SpinBtn" type="Button" parent="HUD/Overlay/Panel/VBox/PerkBox"]
+layout_mode = 2
+text = "[4] SPIN GAMBLER'S SLOTS"
+
+[node name="SlotLabel" type="Label" parent="HUD/Overlay/Panel/VBox/PerkBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "[ ? ] [ ? ] [ ? ] — Match 2 or 3 to win, no match = BUST!"
+
+[node name="PlayBtn" type="Button" parent="HUD/Overlay/Panel/VBox"]
+layout_mode = 2
+text = "START RUN"
